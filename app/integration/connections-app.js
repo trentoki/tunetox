@@ -180,7 +180,8 @@
   try {
     const session = await api('/api/session'); user = session.user;
     $('identity').textContent = user ? 'SoundCloud · ' + user.name : session.configured ? 'SoundCloud ready' : 'SoundCloud setup required';
-    $('connect').hidden = !!user || !session.configured; $('disconnect').hidden = !user;
+    $('connect').hidden = !!user || (!session.configured && !session.setupAvailable);
+    if (session.setupAvailable && !session.configured) $('connect').href = '/setup'; $('disconnect').hidden = !user;
     if (user) { load(); render(); await refreshPlaylists(); }
     if (!session.configured) { $('search').disabled = true; $('search-submit').disabled = true; announce('Paste a SoundCloud link or try the sample song. SoundCloud account features are not connected yet.'); }
     if (new URLSearchParams(location.search).get('auth') === 'cancelled') announce('SoundCloud connection cancelled. You can try again.');
