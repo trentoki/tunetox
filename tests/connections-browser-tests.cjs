@@ -74,5 +74,17 @@ test('mobile library, bidirectional links, official widget integration, playlist
   await page.getByRole('button', { name: 'Songs', exact: true }).click();
   await page.getByRole('button', { name: 'Open First by Artist', exact: true }).click();
   await page.screenshot({ path: process.env.CONNECTIONS_SCREENSHOT || '/tmp/tunetox-connections-iphone.png', fullPage: true });
+  await page.getByRole('button', { name: 'Try sample song', exact: true }).click();
+  await page.getByRole('heading', { name: 'Flickermood', exact: true }).waitFor();
+  await page.getByLabel('Paste a SoundCloud song link', { exact: true }).fill('https://soundcloud.com/artist/third');
+  await page.getByLabel('Song title (optional)', { exact: true }).fill('Third');
+  await page.getByRole('button', { name: 'Add song', exact: true }).click();
+  await page.getByRole('heading', { name: 'Third', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Manage Third', exact: true }).click();
+  await page.getByRole('checkbox', { name: 'Connect Flickermood with Third', exact: true }).check();
+  await page.reload();
+  await page.getByRole('button', { name: 'Open Third by ', exact: true }).click();
+  await page.getByRole('button', { name: 'Links', exact: true }).click();
+  await page.getByRole('button', { name: 'Open Flickermood by Forss', exact: true }).waitFor();
   assert.deepEqual(errors, []);
 });

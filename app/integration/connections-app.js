@@ -132,6 +132,15 @@
   }));
   $('back').onclick = () => { requestNumber++; searchNumber++; playlist = null; results = null; view = 'songs'; $('filter').value = ''; render(); announce('Your saved songs.'); };
   $('filter').oninput = render;
+  $('add-song').onsubmit = action(event => {
+    event.preventDefault(); const url = model.songURL($('song-url').value.trim());
+    if (!url) throw Error('Enter an HTTPS SoundCloud song link.');
+    const existing = data.songs.find(song => song.id === url);
+    select(existing || { id: url, url, title: $('song-title').value.trim() || decodeURIComponent(new URL(url).pathname.split('/').pop()).replace(/-/g, ' '), artist: '' });
+    $('add-song').reset();
+  });
+  $('sample-song').onclick = () => select({ id: 'https://soundcloud.com/forss/flickermood', url: 'https://soundcloud.com/forss/flickermood', title: 'Flickermood', artist: 'Forss' });
+
   $('search-form').onsubmit = action(async event => {
     event.preventDefault(); const query = $('search').value.trim(); if (!query) return;
     const current = ++searchNumber; requestNumber++;
@@ -173,7 +182,7 @@
     $('identity').textContent = user ? 'SoundCloud · ' + user.name : session.configured ? 'SoundCloud ready' : 'SoundCloud setup required';
     $('connect').hidden = !!user || !session.configured; $('disconnect').hidden = !user;
     if (user) { load(); render(); await refreshPlaylists(); }
-    if (!session.configured) announce('SoundCloud credentials must be configured on the server. Saved connections and backups remain available.');
+    if (!session.configured) { $('search').disabled = true; $('search-submit').disabled = true; announce('Paste a SoundCloud link or try the sample song. SoundCloud account features are not connected yet.'); }
     if (new URLSearchParams(location.search).get('auth') === 'cancelled') announce('SoundCloud connection cancelled. You can try again.');
   } catch (error) { $('identity').textContent = 'SoundCloud unavailable'; $('connect').hidden = true; announce(error.message); }
   finally { document.querySelector('main').inert = false; document.querySelector('footer').inert = false; }

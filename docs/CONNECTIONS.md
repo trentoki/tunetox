@@ -56,3 +56,7 @@ Browser tests use mocked SoundCloud API and Widget responses; they verify integr
 Verification on this Cloud machine: all 13 Connections tests passed, and the three existing D1 core test groups passed (including 1,888 allocation checks). A separate live, unmocked Chromium check loaded the official widget for the public Forss/Flickermood track, received READY with a 3:33 duration, observed playback progress, and paused successfully. This verifies the live widget integration, not audible quality or physical-device behavior.
 
 Physical iPhone Safari, live SoundCloud consent/playlist writes, review of attribution/reporting as rendered by SoundCloud and listening verification remain required after configuration. No production deployment or native iOS package is claimed.
+
+## Public phone trial
+
+A public static trial is hosted with Sites at https://tunetox-connections.boiledjay8.chatgpt.site. It uses the same interface/player/state code, with a static unconfigured session response. Paste a SoundCloud song link or choose **Try sample song** for real official-widget playback; use Manage to connect saved songs. This trial requires no ChatGPT login. Account search/playlists remain disabled until the backend and existing SoundCloud application credentials are connected. Public page access does not publish personal connection data; it stays in each browser.

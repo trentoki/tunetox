@@ -30,6 +30,7 @@
     </section>
     <section class="column-library" aria-label="Music library">
       <nav aria-label="Library sections"><button data-view="songs" aria-pressed="true">Songs</button><button data-view="playlists" aria-pressed="false">Playlists</button><button data-view="links" aria-pressed="false">Links</button></nav>
+      <form id="add-song"><label for="song-url">Paste a SoundCloud song link</label><input id="song-url" type="url" placeholder="https://soundcloud.com/artist/song" required><label for="song-title">Song title (optional)</label><input id="song-title" maxlength="500" placeholder="Song title"><div class="search-controls"><button>Add song</button><button id="sample-song" type="button">Try sample song</button></div></form>
       <form id="search-form"><label for="search">Search SoundCloud</label><div class="search-controls"><input id="search" type="search" placeholder="Songs / artists" maxlength="200"><button id="search-submit">Search</button></div></form>
       <div class="library-contextbar"><button id="back" hidden>← Back</button><h2 id="library-heading">All Songs</h2></div>
       <input id="filter" type="search" placeholder="Filter songs / artists" aria-label="Filter this library view">

@@ -45,3 +45,7 @@ footer { margin-top:12px; }
 #storage-note { color:var(--muted); }
 #account { flex-wrap:wrap; }
 @media(max-width:650px) { .connections-app main { grid-template-columns:minmax(0,1fr); }.connections-app .song-art { width:30px;height:32px; } #library-list { max-height:52dvh; } }
+
+#add-song { margin:12px 0;padding-bottom:12px;border-bottom:1px solid var(--line); }
+#add-song label { display:block;margin:6px 0; }
+#add-song input { width:100%;min-height:44px;font:inherit;font-size:16px;border:1px solid #385369;border-radius:5px;background:#0c1825;color:inherit;padding:8px;margin-bottom:8px; }
