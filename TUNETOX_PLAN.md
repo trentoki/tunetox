@@ -351,3 +351,7 @@ Approval of a feature or experiment does not automatically constitute approval o
 Use testing results, development experience, and user feedback to guide improvements.
 
 Testing procedures and release practices should evolve as TuneTox grows, supporting both reliability and creative progress.
+
+## Connections branch implementation
+
+The authorized single-player SoundCloud application is implemented on `soundcloud-connections`, reusing the original library rows and styling, organized under the existing presentation/audio/integration responsibilities. OAuth, search and playlist additions require server credentials and an approved callback URL. Connections persist locally per account, with prototype migration and export/import; cross-device synchronization is not implemented. See [docs/CONNECTIONS.md](docs/CONNECTIONS.md) for setup and verification. The original `tunetox-d1` is preserved. Physical iPhone and live SoundCloud checks remain pending configuration.

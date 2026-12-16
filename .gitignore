@@ -82,3 +82,6 @@ signalsmith-capture-*
 # Keep vendor runtime code (including WASM), package metadata, licenses,
 # provenance/integrity records, source files, tests and documentation tracked.
 # Small licensed media fixtures require an explicit reviewed exception.
+
+# Public template contains placeholders only.
+!.env.example

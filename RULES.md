@@ -97,3 +97,8 @@ The complete preceding RULES.md, including detailed matching/handoff contracts, 
 ---
 
 **Documentation boundaries:** `AGENTS.md` governs development workflow; `RULES.md` governs intended product behavior; `specs/` retains detailed technical contracts; `TUNETOX_PLAN.md` governs roadmap/context; the master feature checklist tracks implementation and verification. Approved behavior is not proof of implementation.
+
+
+## 10. TuneTox Connections branch
+
+On `soundcloud-connections`, the approved Connections scope replaces the four-deck runtime with one SoundCloud player and the existing library patterns. Exclude DJ processing, local audio import and catalog search; use SoundCloud search, account authentication, existing playlists and adding tracks. Personal song connections are persistent and bidirectional. Preserve prototype data where practical, keep credentials server-only, and use official SoundCloud playback with attribution and reporting intact. These branch-specific requirements do not change the original TuneTox D1 rules or branch. Implementation and limitations are in [docs/CONNECTIONS.md](docs/CONNECTIONS.md).

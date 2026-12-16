@@ -1,3 +1,11 @@
+# TuneTox Connections — soundcloud-connections branch
+
+This branch now runs the single-player SoundCloud Connections application. See [setup, architecture, data migration and verification](docs/CONNECTIONS.md). Start with `node --env-file=.env app/integration/soundcloud-server.mjs` after copying `.env.example` to `.env`. No dependencies or build step are needed. The original playable `tunetox-d1` branch is preserved.
+
+The D1 documentation below is retained as background for the original application; its DJ instructions do not describe the Connections runtime.
+
+---
+
 # TuneTox D1
 
 TuneTox is a four-deck music performance and mixing application.

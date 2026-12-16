@@ -1,0 +1,47 @@
+/* Reuse TuneTox's library row geometry, typography, colors and panel classes.
+   Only the app frame and touch targets differ from the four-deck application. */
+.connections-app { --accent:var(--cyan);max-width:1000px;margin:auto;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));min-height:100dvh; }
+.connections-app h1 { font-size:21px;margin:0 0 12px; }
+.connections-app h2 { font-size:16px;margin:8px 0;overflow-wrap:anywhere; }
+.connections-app h3 { font-size:14px; }
+.connections-app p { overflow-wrap:anywhere; }
+.connections-app a { color:var(--cyan); }
+.connections-app button,.file-button { min-height:44px;border:1px solid #385369;border-radius:5px;background:#152738;padding:8px 12px; }
+.connections-app input[type=search] { min-height:44px;width:100%;border:1px solid #385369;border-radius:5px;background:#0c1825;color:inherit;padding:8px;font-size:16px; }
+.connections-app button[aria-pressed=true] { border-color:var(--cyan);color:var(--cyan); }
+.connections-app [hidden] { display:none !important; }
+.connections-app main { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:start; }
+.player-panel,.column-library,#manage { min-width:0;border:1px solid var(--line);border-radius:7px;background:#101c2b;padding:10px; }
+#player iframe { width:100%;border:0;display:block; }
+#player { min-height:166px; }
+.transport,.range-label,.library-contextbar,.search-controls,#account { display:flex;align-items:center;gap:8px; }
+.range-label { margin:6px 0; }
+.range-label input { flex:1;min-height:44px; }
+.transport output { margin-left:auto;font-variant-numeric:tabular-nums; }
+.player-panel small { color:var(--muted);display:block;margin:8px 0; }
+.column-library nav { display:flex;gap:4px; }
+.column-library nav button { flex:1; }
+#search-form { margin:12px 0; }
+#search-form label { display:block;margin-bottom:5px; }
+#search { min-width:0; }
+.library-contextbar h2 { flex:1; }
+#library-list { max-height:60dvh;min-height:140px;margin-top:8px; }
+.connections-app .song-row { padding:7px 3px;cursor:default; }
+.connections-app .song-select { min-height:48px;padding:0;border:0;background:transparent; }
+.connections-app .song-manage { padding:6px;font-size:12px; }
+.connections-app .song-meta { max-width:60px; }
+.connections-app .playlist-row { width:100%;display:flex;flex-direction:row;align-items:center;gap:9px;padding:8px;text-align:left; }
+.connections-app .playlist-caption { flex:1; }
+#manage { margin-top:12px; }
+.management-choice { display:flex;align-items:center;min-height:48px;gap:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere; }
+.management-choice input { width:24px;height:24px;flex:none;accent-color:var(--cyan); }
+.management-choice span { min-width:0; }
+#playlist-choices { display:grid;gap:6px; }
+footer { margin-top:12px; }
+.file-button { display:inline-flex;align-items:center;cursor:pointer;position:relative;overflow:hidden;vertical-align:bottom; }
+.file-button input { position:absolute;inset:0;opacity:0;width:100%;cursor:pointer; }
+.file-button:focus-within { outline:2px solid #e8dc9a; }
+#status { min-height:38px;color:#c1d7e8; }
+#storage-note { color:var(--muted); }
+#account { flex-wrap:wrap; }
+@media(max-width:650px) { .connections-app main { grid-template-columns:minmax(0,1fr); }.connections-app .song-art { width:30px;height:32px; } #library-list { max-height:52dvh; } }
